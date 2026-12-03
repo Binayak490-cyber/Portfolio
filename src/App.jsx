@@ -56,6 +56,9 @@ function Ride() {
 
   // Page scroll -> target progress. Scene.jsx damps ride.t toward ride.target.
   useLayoutEffect(() => {
+    // Every load or reload starts at the clouds: forget GSAP's and the browser's saved scroll spot.
+    ScrollTrigger.clearScrollMemory('manual')
+    window.scrollTo(0, 0)
     const st = ScrollTrigger.create({
       trigger: track.current,
       start: 'top top',

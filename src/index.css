@@ -830,6 +830,7 @@ html[data-mood='night'] .folder-label { background-color: #dfe8f5; }
 .ticket-stub { display: grid; place-items: center; padding: 4px 10px 4px 14px; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.14em; line-height: 1.15; text-align: center;
   background: #e9a94a; border-right: 3px dotted rgb(43 27 69 / 0.55); }
 .ticket-main { padding: 6px 18px 6px 12px; }
+.ticket-total { display: block; margin-top: 1px; font-size: 0.86rem; font-weight: 800; letter-spacing: 0.02em; opacity: 1; }
 
 /* The simple (no-3D) page: the details panel sits centred over a full dim, like a normal pop-up. */
 .role-lite { z-index: 80; }

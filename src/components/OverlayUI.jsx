@@ -5,7 +5,7 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import { profile, stops } from '../portfolioData.js'
 import VehicleSwitcher, { MODES, PixelVehicle } from './VehicleSwitcher.jsx'
 import { VEHICLES, setVehicle, useVehicle } from '../lib/vehicles.js'
-import { countResumeDownload, publicResumeCount, riderNumber } from '../lib/visits.js'
+import { countResumeDownload, publicResumeCount, riderNumber, rideTotal } from '../lib/visits.js'
 import { DUSK_WORLDS, setNight, useNight } from '../lib/theme.js'
 import CloudGate from './CloudGate.jsx'
 import { play, prewarm, setSound, stopOpened, useSound, worldChanged } from '../lib/sound.js'
@@ -869,7 +869,7 @@ function Confetti() {
     </div>
   )
 }
-function FinishCard({ open, rider }) {
+function FinishCard({ open, rider, total }) {
   const vehicle = useVehicle()
   const next = VEHICLES[(VEHICLES.findIndex((v) => v.id === vehicle) + 1) % VEHICLES.length]
   return (
@@ -889,7 +889,10 @@ function FinishCard({ open, rider }) {
       {rider ? (
         <p className="finish-rider finish-ticket">
           <span className="ticket-stub" aria-hidden="true">RIDE<br />PASS</span>
-          <span className="ticket-main">You're rider <b>#{rider.toLocaleString('en-IN')}</b></span>
+          <span className="ticket-main">
+            You're rider <b>#{rider.toLocaleString('en-IN')}</b>
+            {total ? <span className="ticket-total">{total.toLocaleString('en-IN')} {total === 1 ? 'ride' : 'rides'} so far</span> : null}
+          </span>
         </p>
       ) : null}
       <p className="mt-3 text-[15px] leading-relaxed text-cream/90">
@@ -1060,8 +1063,10 @@ export default function OverlayUI() {
   const [finished, setFinished] = useState(false)
   const finRef = useRef(false)
   const [rider, setRider] = useState(null)
+  const [total, setTotal] = useState(null)
   const [burst, setBurst] = useState(0)
   useEffect(() => void riderNumber().then(setRider), [])
+  useEffect(() => void rideTotal().then(setTotal), [])
 
   useEffect(() => {
     const tick = () => {
@@ -1125,7 +1130,7 @@ export default function OverlayUI() {
       </header>
 
       {stops.map((s, i) => <Card key={s.id} s={s} i={i} open={active === i} />)}
-      <FinishCard open={finished} rider={rider} />
+      <FinishCard open={finished} rider={rider} total={total} />
       {finished && burst > 0 && !reducedUI && <Confetti key={burst} />}
 
       <div ref={hint} className="hint">
